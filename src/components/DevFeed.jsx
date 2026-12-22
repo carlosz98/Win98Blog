@@ -29,6 +29,11 @@ const PROJECTS = [
   { name: 'PetHomeVet',  color: '#c0392b', emoji: '🩺' },
   { name: 'MP3Wizard',   color: '#4a2a8a', emoji: '🧙' },
   { name: 'VoiceOfDesert', color: '#b8742a', emoji: '🌵' },
+  { name: 'PlumbBob',    color: '#2f8a3a', emoji: '💎' },
+  { name: 'RetroHubWeb', color: '#1a47a8', emoji: '🌐' },
+  { name: 'JAVA86',      color: '#2a7a2a', emoji: '☕' },
+  { name: 'AeroWeather', color: '#1a86da', emoji: '🌤️' },
+  { name: 'AeroiOS',     color: '#5b3fd0', emoji: '📺' },
 ];
 
 const SHARE_URL = 'https://github.com/carlosz98';
