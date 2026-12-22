@@ -64,7 +64,7 @@ function shrinkImage(file) {
   });
 }
 
-function PostMedia({ post }) {
+function PostMedia({ post, onShape }) {
   if (post.kind === 'text') return null;
   if (post.kind === 'youtube') {
     return (
@@ -77,10 +77,15 @@ function PostMedia({ post }) {
   if (post.kind === 'video') {
     return <video className="sb-media" src={post.src} controls muted loop playsInline preload="metadata" />;
   }
-  return <img className="sb-media" src={post.src} alt={post.caption} loading="lazy" draggable={false} />;
+  return <img className="sb-media" src={post.src} alt={post.caption} loading="lazy" draggable={false}
+    onLoad={e => onShape && onShape(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.15)} />;
 }
 
-function PostWindow({ post, themeDragBar, onClose, onDelete, isAdmin, focused, onFocus }) {
+// Bento grid: GIFs and videos take a wide slot across both columns,
+// tall pictures (phones) take a slot two rows high, everything else one cell.
+const isWide = post => post.kind === 'video' || post.kind === 'youtube' || /\.gif(\?|$)/i.test(post.src || '') || (post.src || '').startsWith('data:image/gif');
+
+function PostWindow({ post, themeDragBar, onClose, onDelete, isAdmin, focused, onFocus, onShape }) {
   const text = post.kind === 'text';
   return (
     <div className={`sb-post${text ? ' sb-post-text' : ''}`} onMouseDown={onFocus} onTouchStart={onFocus}>
@@ -97,8 +102,8 @@ function PostWindow({ post, themeDragBar, onClose, onDelete, isAdmin, focused, o
         </span>
       </div>
       <div className="sb-post-body">
-        <PostMedia post={post} />
-        {post.caption && <p className="sb-caption">{post.caption}</p>}
+        <PostMedia post={post} onShape={onShape} />
+        {post.caption && <p className="sb-caption" title={post.caption}>{post.caption}</p>}
       </div>
       <div className="sb-post-status">
         <span>{post.date}</span>
@@ -117,6 +122,7 @@ export default function Scrapbook({ show, setShow }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [composer, setComposer] = useState(false);
   const [status, setStatus] = useState('');
+  const [tall, setTall] = useState({});
 
   useEffect(() => {
     if (!show) return;
@@ -179,9 +185,10 @@ export default function Scrapbook({ show, setShow }) {
 
         <div className="sb-area sb-grid">
           {shown.map(post => (
-              <div key={post.id} className="sb-grid-item">
+              <div key={post.id} className={`sb-grid-item${isWide(post) ? ' sb-wide' : tall[post.id] ? ' sb-tall' : ''}`}>
                 <PostWindow post={post} themeDragBar={themeDragBar} isAdmin={isAdmin} focused
                   onFocus={() => {}}
+                  onShape={t => !isWide(post) && setTall(m => (m[post.id] === t ? m : { ...m, [post.id]: t }))}
                   onClose={() => setClosed(c => [...c, post.id])}
                   onDelete={() => handleDelete(post)} />
               </div>
