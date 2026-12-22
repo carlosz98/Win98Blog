@@ -522,3 +522,95 @@
 @media (max-width: 500px) {
   .bio_folder { width: calc(100vw - 8px); max-width: 420px; }
 }
+
+/* Technology tab: grouped skills in two columns, plus tool chips. */
+.folder_content-bio .bio_text_tech .bio_skills { margin-bottom: 4px; }
+.folder_content-bio .bio_text_tech .bio_skill_cols {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 3px;
+  padding: 0; background: none; font-weight: normal;
+}
+.folder_content-bio .bio_text_tech .bio_skill_cols .bio_skill_row { grid-template-columns: 72px 1fr; gap: 4px; }
+.folder_content-bio .bio_text_tech .bio_skill_row,
+.folder_content-bio .bio_text_tech .bio_skill_name,
+.folder_content-bio .bio_text_tech .bio_meter,
+.folder_content-bio .bio_text_tech .bio_meter_fill { font-weight: normal; }
+.folder_content-bio .bio_text_tech .bio_skill_row,
+.folder_content-bio .bio_text_tech .bio_skill_name { background: none; padding: 0; }
+.folder_content-bio .bio_text_tech .bio_meter { background: #fff; padding: 2px; }
+.folder_content-bio .bio_text_tech .bio_meter_fill { padding: 0; }
+.folder_content-bio .bio_text_tech .bio_meter_fill { background: repeating-linear-gradient(90deg, #000080 0 6px, transparent 6px 8px); }
+.folder_content-bio .bio_text_tech .bio_chips { display: flex; flex-wrap: wrap; gap: 3px; background: none; padding: 0; }
+.folder_content-bio .bio_text_tech .bio_chip {
+  padding: 1px 5px; font-size: 10px; font-weight: normal; color: #1f1e1e;
+  background: #dcdcdc;
+  border: 1px solid #fff; border-right-color: #808080; border-bottom-color: #808080;
+}
+@media (max-width: 500px) {
+  .folder_content-bio .bio_text_tech .bio_skill_cols { grid-template-columns: 1fr; }
+}
+
+/* ── Hobby tab: one MS-DOS Prompt window ── */
+.folder_content-bio:has(.hd) { padding: 10px 12px !important; }
+.folder_content-bio .bio_text_hobby { padding: 0; left: 0; height: 100%; }
+.folder_content-bio .bio_text_hobby .hd :where(span) { background: none; padding: 0; font-weight: normal; color: inherit; }
+.folder_content-bio .bio_text_hobby .hd {
+  display: flex; flex-direction: column; height: 345px; box-sizing: border-box;
+  background: #c0c0c0;
+  border: 2px solid #fff; border-right-color: #404040; border-bottom-color: #404040;
+  box-shadow: 1px 1px 0 #000;
+}
+.folder_content-bio .bio_text_hobby .hd_bar {
+  display: flex; align-items: center; gap: 5px; padding: 2px 4px;
+  font-size: 11px; font-weight: bold; color: #fff;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+.folder_content-bio .bio_text_hobby .hd_bar_icon {
+  padding: 0 2px; font-size: 8px; line-height: 11px; color: #c0c0c0; background: #000;
+  border: 1px solid #c0c0c0;
+}
+.folder_content-bio .bio_text_hobby .hd_screen {
+  display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto;
+  margin: 3px; padding: 6px 7px;
+  background: #000; color: #c0c0c0;
+  border: 2px solid #808080; border-right-color: #fff; border-bottom-color: #fff;
+  font-family: 'Courier New', Courier, monospace; font-size: 11px; line-height: 1.35;
+  scrollbar-color: #808080 #000;
+}
+.folder_content-bio .bio_text_hobby .hd_block { display: flex; flex-direction: column; }
+.folder_content-bio .bio_text_hobby .hd_line { display: block; white-space: pre; color: #c0c0c0; }
+.folder_content-bio .bio_text_hobby .hd_wrap { white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch; }
+.folder_content-bio .bio_text_hobby .hd_cmd { color: #fff; }
+.folder_content-bio .bio_text_hobby .hd_hi { color: #ffff55; }
+.folder_content-bio .bio_text_hobby .hd_song { color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.folder_content-bio .bio_text_hobby .hd_dim { color: #808080; }
+.hd_ctrls button, .hd_link {
+  padding: 0; font: inherit; color: #55ffff; background: none; border: 0; cursor: pointer;
+}
+.hd_ctrls button:hover, .hd_link:hover, .hd_ctrls button:focus-visible, .hd_link:focus-visible {
+  color: #000; background: #55ffff; outline: none;
+}
+.folder_content-bio .bio_text_hobby .hd_cursor {
+  display: inline-block; width: 7px; height: 2px; margin-left: 1px; vertical-align: baseline;
+  background: #c0c0c0; animation: hd-cur 1s steps(1) infinite;
+}
+@keyframes hd-cur { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .folder_content-bio .bio_text_hobby .hd_cursor { animation: none; }
+}
+@media (max-width: 500px) {
+  .folder_content-bio .bio_text_hobby .hd { text-align: left; height: 380px; }
+  .folder_content-bio .bio_text_hobby .hd_screen { font-size: 10px; }
+}
+.folder_content-bio .bio_text_hobby .hd_screen,
+.folder_content-bio .bio_text_hobby .hd_screen *,
+.folder_content-bio .bio_text_hobby .hd_screen button { font-family: 'Courier New', Courier, monospace !important; font-size: 10.5px; line-height: 1.24; }
+.folder_content-bio .bio_text_hobby .hd_song { white-space: pre; }
+.folder_content-bio .bio_text_hobby .hd_vinyl { color: #ff55ff; }
+.folder_content-bio .bio_text_hobby .hd_wrap { padding-left: 15ch; text-indent: -15ch; }
+.folder_content-bio .bio_text_hobby .hd_block:first-of-type { margin-top: 6px; }
+.folder_content-bio .bio_text_hobby .hd_spotify { display: block; margin: 3px 0 3px 2ch; }
+.hd_spotify iframe { display: block; border-radius: 12px; }
+.hd_ctrls .hd_spot_btn { color: #1ed760; }
+.hd_ctrls .hd_spot_btn:hover, .hd_ctrls .hd_spot_btn:focus-visible { color: #000; background: #1ed760; }
+.folder_content-bio .bio_text_hobby .hd_spotify { height: 80px; }
+.folder_content-bio .bio_text_hobby .hd_spotify iframe { position: static; width: 100%; height: 80px !important; border: 0; }

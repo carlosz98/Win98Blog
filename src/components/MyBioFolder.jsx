@@ -5,8 +5,7 @@ import { motion } from 'framer-motion';
 import About from '../assets/ipng.png'
 import bioPC from '../assets/carlos_photo.jpg'
 import '../css/MyBioFolder.css'
-import { CONSOLES } from './function/consoleSprites'
-import ConsoleSprite from './ConsoleSprite'
+import HobbyDos from './HobbyDos'
 
 // General tab lines, typed out one character at a time.
 const BIO_LINES = [
@@ -26,30 +25,39 @@ const BIO_LINES = [
 const BIO_TOTAL = BIO_LINES.reduce((n, l) => n + (l.label || l.text || '').length, 0);
 const TYPE_MS = 15;
 
-const HOBBY_TEXT = "In my free time I explore new tech, listen to music and collect retro hardware. " +
-  "I'm always building something, even on weekends. Big fan of anything with a CRT glow.";
-
-// Technology tab meters (level is 0–100).
-const SKILLS = [
-  { name: 'C++',            level: 85 },
-  { name: 'Java',           level: 80 },
-  { name: 'C#',             level: 75 },
-  { name: 'Unity',          level: 75 },
-  { name: 'Unreal Engine 5', level: 65 },
-  { name: 'Android / Kotlin', level: 70 },
-  { name: 'iOS / SwiftUI',  level: 60 },
-  { name: 'React / JS',     level: 70 },
-  { name: 'Firebase / GCP', level: 60 },
-  { name: 'HTML',           level: 55 },
-  { name: 'CSS',            level: 55 },
-  { name: 'JavaScript',     level: 55 },
+// Technology tab: same levels as the portfolio's skills graph, grouped (level is 0–100).
+const SKILL_GROUPS = [
+  { title: 'Languages', skills: [
+    { name: 'C++', level: 95 }, { name: 'Java', level: 90 },
+    { name: 'Kotlin', level: 85 }, { name: 'C#', level: 80 },
+    { name: 'Swift', level: 75 }, { name: 'Python', level: 70 },
+    { name: 'TypeScript', level: 60 },
+  ]},
+  { title: 'Web', skills: [
+    { name: 'HTML/CSS/JS', level: 85 }, { name: 'REST APIs', level: 80 },
+    { name: 'React', level: 78 }, { name: 'PHP', level: 68 },
+    { name: 'Node.js', level: 65 }, { name: 'Three.js', level: 62 },
+  ]},
+  { title: 'Mobile & Games', skills: [
+    { name: 'Android', level: 85 }, { name: 'Unity', level: 78 },
+    { name: 'SwiftUI', level: 75 }, { name: 'Unreal 5', level: 72 },
+  ]},
+  { title: 'Data & Cloud', skills: [
+    { name: 'SQL', level: 88 }, { name: 'Firebase', level: 78 },
+    { name: 'GCP', level: 75 },
+  ]},
+  { title: 'Fundamentals', skills: [
+    { name: 'OOP', level: 95 }, { name: 'Data Structs', level: 88 },
+    { name: 'Algorithms', level: 85 }, { name: 'Git/GitHub', level: 85 },
+  ]},
 ];
 
-// Shown as beginner meters under a "Currently learning" heading.
-const LEARNING = [
-  { name: 'PHP',     level: 25 },
-  { name: 'MySQL',   level: 25 },
-  { name: 'Node.js', level: 25 },
+// Frameworks and tools used across the projects, shown as small chips.
+const ALSO_USED = [
+  'Jetpack Compose', 'MVVM', 'MapKit', 'AVFoundation', 'Vite', 'Framer Motion',
+  'Express', 'MySQL', 'Cloud SQL', 'SQLite', 'Firestore', 'Cloud Functions',
+  'GitHub Actions', 'GitHub Pages', 'Playwright', 'Web Audio', 'WebGL', 'PyQt6',
+  'Java Swing', 'CheerpJ', 'Open-Meteo', 'IGDB API',
 ];
 
 function prefersReducedMotion() {
@@ -98,22 +106,6 @@ function MyBioFolder() {
     return () => clearTimeout(id);
   }, [MybioExpand.show, technologyTap]);
 
-  // ── Typewriter for the Hobby tab ──
-  const hobbyTyping = MybioExpand.show && hobbTap;
-  const [hobbyTyped, setHobbyTyped] = useState(0);
-  useEffect(() => {
-    if (!hobbyTyping) return;
-    if (prefersReducedMotion()) { setHobbyTyped(HOBBY_TEXT.length); return; }
-    setHobbyTyped(0);
-    const id = setInterval(() => {
-      setHobbyTyped(n => {
-        if (n + 1 >= HOBBY_TEXT.length) clearInterval(id);
-        return n + 1;
-      });
-    }, TYPE_MS);
-    return () => clearInterval(id);
-  }, [hobbyTyping]);
-
   let budget = typed;
   const bioText = (
     <span className="bio_typed" onClick={() => setTyped(BIO_TOTAL)} title="Click to skip">
@@ -154,46 +146,25 @@ function MyBioFolder() {
   const technologyText = (
     <>
       <span className="bio_tech_intro">
-        Focused on OOP, data structures and algorithms. I build games and
-        mobile apps, plus web projects like this one.
+        Focused on OOP, data structures and algorithms. I build games,
+        mobile apps and web projects like this one.
       </span>
-      <fieldset className="bio_skills">
-        <legend>Skills</legend>
-        {SKILLS.map(renderMeter)}
-      </fieldset>
-      <fieldset className="bio_skills bio_learning">
-        <legend>Currently learning <span className="bio_learning_badge">beginner</span></legend>
-        {LEARNING.map(renderMeter)}
-      </fieldset>
-    </>
-  );
-
-  const hobbyText = (
-    <>
-      <span className="bio_hobby_typed" onClick={() => setHobbyTyped(HOBBY_TEXT.length)} title="Click to skip">
-        {HOBBY_TEXT.slice(0, hobbyTyped)}
-        <span className={`bio_cursor${hobbyTyped >= HOBBY_TEXT.length ? ' done' : ''}`} aria-hidden="true" />
-      </span>
-      <fieldset className="bio_shelf">
-        <legend>My collection</legend>
-        <span className="bio_shelf_grid">
-          {CONSOLES.map(item => (
-            <button
-              key={item.id}
-              type="button"
-              className="bio_shelf_item"
-              data-tip={`${item.name} (${item.year})${item.video ? ' · click to watch' : ''}`}
-              aria-label={`${item.name}, ${item.year}`}
-              onClick={() => item.video && window.open(item.video, '_blank', 'noopener')}
-            >
-              <ConsoleSprite rows={item.rows} />
-              <span className="bio_shelf_name">{item.name}</span>
-            </button>
-          ))}
+      {SKILL_GROUPS.map(group => (
+        <fieldset key={group.title} className="bio_skills">
+          <legend>{group.title}</legend>
+          <span className="bio_skill_cols">{group.skills.map(renderMeter)}</span>
+        </fieldset>
+      ))}
+      <fieldset className="bio_skills bio_also">
+        <legend>Also used</legend>
+        <span className="bio_chips">
+          {ALSO_USED.map(t => <span key={t} className="bio_chip">{t}</span>)}
         </span>
       </fieldset>
     </>
   );
+
+  const hobbyText = <HobbyDos />;
 
   function handleDragStop(event, data) {
     const positionX = data.x
