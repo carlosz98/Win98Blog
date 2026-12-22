@@ -81,8 +81,6 @@ function PostMedia({ post, onShape }) {
     onLoad={e => onShape && onShape(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.15)} />;
 }
 
-// The sideways pattern: four small posts in a 2x2 block, then one big post, repeating.
-const isBig = i => i % 5 === 4;
 
 function PostWindow({ post, themeDragBar, onClose, onDelete, isAdmin, focused, onFocus, onShape }) {
   const text = post.kind === 'text';
@@ -184,8 +182,8 @@ export default function Scrapbook({ show, setShow }) {
 
         <div className="sb-area sb-grid"
           onWheel={e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
-          {shown.map((post, i) => (
-              <div key={post.id} className={`sb-grid-item${isBig(i) ? ' sb-big' : ''}${tall[post.id] ? ' sb-tall' : ''}`}>
+          {shown.map(post => (
+              <div key={post.id} className={`sb-grid-item${tall[post.id] ? ' sb-big' : ''}`}>
                 <PostWindow post={post} themeDragBar={themeDragBar} isAdmin={isAdmin} focused
                   onFocus={() => {}}
                   onShape={t => setTall(m => (m[post.id] === t ? m : { ...m, [post.id]: t }))}

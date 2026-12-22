@@ -42,25 +42,25 @@
 }
 
 /* A sideways scrapbook like the original: newest on the left and the window scrolls
-   horizontally. Posts repeat a pattern in two rows: a 2x2 block of four small posts,
-   then one big post that fills both rows, then four small again, and so on. */
+   horizontally in two rows. Tall pictures (phones) get a tall slot that fills both rows;
+   everything else is a small tile, so the small ones stack into 2x2 blocks. Every picture
+   fills its tile (no black boxes). */
 .sb-grid {
   display: grid;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   grid-auto-columns: 240px;
   /* columns sized from the window height, so tiles keep their shape when maximized */
   grid-auto-columns: max(180px, calc((100cqh - 100px) / 2 * 1.15));
-  grid-auto-flow: column;
+  grid-auto-flow: column dense;
   gap: 12px;
   padding: 12px;
 }
 .sb-area.sb-grid { overflow-x: auto; overflow-y: hidden; }
 .sb-grid-item { min-width: 0; min-height: 0; display: flex; }
-.sb-grid-item.sb-big { grid-row: span 2; grid-column: span 2; }
+.sb-grid-item.sb-big { grid-row: span 2; }
 .sb-grid-item > .sb-post { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .sb-grid-item .sb-post-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .sb-grid-item .sb-media { flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; }
-.sb-grid-item.sb-tall .sb-media { object-fit: contain; }
 .sb-grid-item .sb-video-frame { flex: 1; padding-top: 0; min-height: 0; }
 .sb-grid-item .sb-caption { min-height: 0; flex: none; -webkit-line-clamp: 2; line-clamp: 2; }
 .sb-grid-item.sb-big .sb-caption { -webkit-line-clamp: 3; line-clamp: 3; }
