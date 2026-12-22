@@ -81,8 +81,8 @@ function PostMedia({ post, onShape }) {
     onLoad={e => onShape && onShape(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.15)} />;
 }
 
-// GIFs and videos are big 2x2 tiles; tall pictures (phones) fill both rows; the rest are one cell.
-const isWide = post => post.kind === 'video' || post.kind === 'youtube' || /\.gif(\?|$)/i.test(post.src || '') || (post.src || '').startsWith('data:image/gif');
+// The sideways pattern: four small posts in a 2x2 block, then one big post, repeating.
+const isBig = i => i % 5 === 4;
 
 function PostWindow({ post, themeDragBar, onClose, onDelete, isAdmin, focused, onFocus, onShape }) {
   const text = post.kind === 'text';
@@ -184,11 +184,11 @@ export default function Scrapbook({ show, setShow }) {
 
         <div className="sb-area sb-grid"
           onWheel={e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
-          {shown.map(post => (
-              <div key={post.id} className={`sb-grid-item${isWide(post) ? ' sb-wide' : tall[post.id] ? ' sb-tall' : ''}`}>
+          {shown.map((post, i) => (
+              <div key={post.id} className={`sb-grid-item${isBig(i) ? ' sb-big' : ''}${tall[post.id] ? ' sb-tall' : ''}`}>
                 <PostWindow post={post} themeDragBar={themeDragBar} isAdmin={isAdmin} focused
                   onFocus={() => {}}
-                  onShape={t => !isWide(post) && setTall(m => (m[post.id] === t ? m : { ...m, [post.id]: t }))}
+                  onShape={t => setTall(m => (m[post.id] === t ? m : { ...m, [post.id]: t }))}
                   onClose={() => setClosed(c => [...c, post.id])}
                   onDelete={() => handleDelete(post)} />
               </div>
