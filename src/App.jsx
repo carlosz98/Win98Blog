@@ -277,7 +277,7 @@ function App() {
 
   const [desktopIcon, setDesktopIcon] = useState(() => {
   const localItems = localStorage.getItem('icons');
-  const deleteIcon = ['Cat', 'AiAgent','Paint','3dObject','IE','Visitor Map', ...REMOVED_FOLDERS];
+  const deleteIcon = ['Cat', 'AiAgent','Paint','3dObject','IE','Visitor Map', 'Clasicos', 'Store', ...REMOVED_FOLDERS];
   const filteredItems = iconInfo.filter(item => !deleteIcon.includes(item.name));
   const rememberKnown = () => {
     try { localStorage.setItem('iconsKnown', JSON.stringify(iconInfo.map(i => i.name))); } catch { /* ignore */ }

@@ -8,9 +8,8 @@ export const DESKTOP_COLUMNS = [
   ['Games', 'Guestbook', 'Class Notes', 'Magazine', 'Cool Sites', 'Paint Gallery', 'Mail'],
   // 3. Music and extras
   ['Media Player', 'Winamp', 'MSN', 'TheOldNet', 'Ko-fi', 'My Specs', 'Portfolio'],
-  // 4. Links and the shop
-  ['Clasicos', 'Store'],
 ];
+// Dec 2026: the Clasicos and Store icons were removed from the desktop (see deleteIcon in App.jsx).
 
 // Desktop folders and the programs inside them. Every load puts these programs back in their
 // folder (like the fixed desktop layout above), so all visitors see the same tidy desktop.
