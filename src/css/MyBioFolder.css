@@ -614,3 +614,28 @@
 .hd_ctrls .hd_spot_btn:hover, .hd_ctrls .hd_spot_btn:focus-visible { color: #000; background: #1ed760; }
 .folder_content-bio .bio_text_hobby .hd_spotify { height: 80px; }
 .folder_content-bio .bio_text_hobby .hd_spotify iframe { position: static; width: 100%; height: 80px !important; border: 0; }
+
+/* Technology tab: no tool chips; skills sit centered in the tab. */
+.folder_content .folder_content-bio:has(.bio_text_tech) { display: flex !important; align-items: center; justify-content: center; overflow-y: auto; }
+.folder_content-bio:has(.bio_text_tech) .biotext_container { width: 100%; max-width: 360px; margin: auto; }
+.folder_content-bio .bio_text_1_other.bio_text_tech { padding-left: 0; display: flex; flex-direction: column; }
+.folder_content-bio .bio_text_tech .bio_tech_intro { text-align: center; }
+/* Groups in two columns (Languages + Mobile on the left, Web + Data + Fundamentals
+   on the right), one skill per row, so everything fits without scrolling. */
+.folder_content-bio .bio_text_tech .bio_skill_split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start;
+  padding: 0; background: none; font-weight: normal;
+}
+.folder_content-bio .bio_text_tech .bio_skill_col { display: flex; flex-direction: column; gap: 4px; padding: 0; background: none; }
+.folder_content-bio .bio_text_tech .bio_skill_col .bio_skills { margin: 0; padding: 2px 6px 5px; }
+.folder_content-bio .bio_text_tech .bio_skill_cols { grid-template-columns: 1fr; row-gap: 3px; }
+.folder_content-bio .bio_text_tech .bio_skill_cols .bio_skill_row { grid-template-columns: 70px 1fr; }
+.folder_content-bio .bio_text_tech .bio_skill_name { white-space: nowrap; }
+.folder_content-bio .bio_text_tech .bio_meter { height: 11px; }
+.folder_content-bio:has(.bio_text_tech) .biotext_container { max-width: 100%; }
+.folder_content-bio .bio_text_tech .bio_tech_intro { margin-bottom: 6px; }
+@media (max-width: 500px) {
+  .folder_content-bio .bio_text_tech .bio_skill_split { grid-template-columns: 1fr; }
+}
+.folder_content-bio .bio_text_tech .bio_skill_split .bio_skill_wide { grid-column: 1 / -1; margin: 0; padding: 2px 6px 5px; }
+.folder_content-bio .bio_text_tech .bio_skill_wide .bio_skill_cols { grid-template-columns: 1fr 1fr; column-gap: 14px; }

@@ -52,13 +52,6 @@ const SKILL_GROUPS = [
   ]},
 ];
 
-// Frameworks and tools used across the projects, shown as small chips.
-const ALSO_USED = [
-  'Jetpack Compose', 'MVVM', 'MapKit', 'AVFoundation', 'Vite', 'Framer Motion',
-  'Express', 'MySQL', 'Cloud SQL', 'SQLite', 'Firestore', 'Cloud Functions',
-  'GitHub Actions', 'GitHub Pages', 'Playwright', 'Web Audio', 'WebGL', 'PyQt6',
-  'Java Swing', 'CheerpJ', 'Open-Meteo', 'IGDB API',
-];
 
 function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -146,21 +139,24 @@ function MyBioFolder() {
   const technologyText = (
     <>
       <span className="bio_tech_intro">
-        Focused on OOP, data structures and algorithms. I build games,
-        mobile apps and web projects like this one.
+        I build games, mobile apps and web projects like this one.
       </span>
-      {SKILL_GROUPS.map(group => (
-        <fieldset key={group.title} className="bio_skills">
-          <legend>{group.title}</legend>
-          <span className="bio_skill_cols">{group.skills.map(renderMeter)}</span>
+      <span className="bio_skill_split">
+        {[[0, 3], [1, 2]].map((col, c) => (
+          <span key={c} className="bio_skill_col">
+            {col.map(g => SKILL_GROUPS[g]).map(group => (
+              <fieldset key={group.title} className="bio_skills">
+                <legend>{group.title}</legend>
+                <span className="bio_skill_cols">{group.skills.map(renderMeter)}</span>
+              </fieldset>
+            ))}
+          </span>
+        ))}
+        <fieldset className="bio_skills bio_skill_wide">
+          <legend>{SKILL_GROUPS[4].title}</legend>
+          <span className="bio_skill_cols">{SKILL_GROUPS[4].skills.map(renderMeter)}</span>
         </fieldset>
-      ))}
-      <fieldset className="bio_skills bio_also">
-        <legend>Also used</legend>
-        <span className="bio_chips">
-          {ALSO_USED.map(t => <span key={t} className="bio_chip">{t}</span>)}
-        </span>
-      </fieldset>
+      </span>
     </>
   );
 
