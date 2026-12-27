@@ -483,6 +483,78 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/aero-ios/aero-weather-ios.gif`, tag: 'aeroweather', caption: "Aero Weather is coming to iPhone: a native SwiftUI app with the 90s TV mode front and center." },
   },
+  // Warm Rain of Summer update, Dec 27 2026: the New York beginning, three ways home and three shops open late.
+  {
+    key: 'warm-rain-nyc-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'Warm Rain of Summer now starts in New York',
+      body: "Warm Rain of Summer has a new beginning, and it is in New York. Before Bolivia, before the bike and the van, he walks home from work in the rain. The city is realistic: wet streets, neon, traffic lights the cars obey, people with umbrellas who stop, talk and smoke. But the graffiti moves, a robot waves between the towers, whales swim over the avenue and a purple monster called Mochi follows him home. Newest this week: three ways home (the avenue, the alley behind the bar, or one stop by train), a taxi that stops because he is soaked, a fire escape he can climb to somebody's chair on the roof, and three places open late: a laundry, a record shop and a secondhand bookshop. There are also six records hidden around, each one meant to become a new song for the walk. All C++ in Unreal Engine 5.8. No sound yet, that comes later. Next: the office where the night starts.",
+      tags: ['#UnrealEngine5', '#Cpp', '#GameDev', '#IndieGame', '#NYC'],
+      media: `${SITE}progress/warmrain-nyc/warm-rain-nyc.gif`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  // Scrapbook shows newest first, so these are created last-to-first.
+  {
+    key: 'warm-rain-nyc-scrap-9',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-monsters.jpg`, tag: 'warmrain', caption: "The city is realistic. The monsters are drawn. Everybody else just walks past them." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-8',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-robot.jpg`, tag: 'warmrain', caption: "If you look down the avenue long enough, the robot waves back." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-7',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-books.jpg`, tag: 'warmrain', caption: "The bookshop. She closes at two. She has never made it to two." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-6',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-records.jpg`, tag: 'warmrain', caption: "The record shop. One of these is yours, it has no price on it." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-5',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-laundry.jpg`, tag: 'warmrain', caption: "Three new doors on the avenue. First, a laundry open all night." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-alley.jpg`, tag: 'warmrain', caption: "The alley behind the bar is the quiet way home. A little whale swims ahead of you." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-taxi.jpg`, tag: 'warmrain', caption: "A taxi stops because you're soaked. Get in, or keep walking." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-roof',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-roof.jpg`, tag: 'warmrain', caption: "Up on the roof: string lights, a water tank and the whole city." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-fire-escape.jpg`, tag: 'warmrain', caption: "Pull the ladder down and climb the fire escape. There's a chair on the roof." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-ways.jpg`, tag: 'warmrain', caption: "Three ways home. Each one shows you something different." },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-video',
+    collection: 'scrapbook',
+    data: { kind: 'video', src: `${SITE}progress/warmrain-nyc/warm-rain-nyc.mp4`, tag: 'warmrain', caption: "A minute of Warm Rain of Summer in New York: the shops, the alley, the fire escape and the taxi." },
+  },
 ];
 
 let running = false;
