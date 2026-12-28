@@ -7,6 +7,8 @@ import { PAST_PROJECT_POSTS } from './pastProjects';
 const SITE = 'https://carlosz98.github.io/Win98Blog/';
 const DONE_KEY = 'announced_v1';
 
+const WARM_RAIN_NYC_BODY = "Warm Rain of Summer has a new beginning, and it is in New York. Before Bolivia, before the bike and the van, he walks home from work in the rain. The city is realistic: wet streets, neon, traffic lights the cars obey, people with umbrellas who stop, talk and smoke. But the graffiti moves, a robot waves between the towers, whales swim over the avenue and a purple monster called Mochi follows him home. Three more places are open late now: a laundry, a record shop and a secondhand bookshop. All C++ in Unreal Engine 5.8. No sound yet, that comes later. (Edited: this post used to talk about a taxi ride, hidden records and three ways home. They were cut to keep the walk simple.)";
+
 const ANNOUNCEMENTS = [
   {
     key: 'magazine-devfeed',
@@ -483,15 +485,15 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/aero-ios/aero-weather-ios.gif`, tag: 'aeroweather', caption: "Aero Weather is coming to iPhone: a native SwiftUI app with the 90s TV mode front and center." },
   },
-  // Warm Rain of Summer update, Dec 27 2026: the New York beginning, three ways home and three shops open late.
+  // Warm Rain of Summer update, Dec 27 2026: the New York beginning and three shops open late.
   {
     key: 'warm-rain-nyc-devfeed',
     collection: 'devfeed_posts',
     data: {
       title: 'Warm Rain of Summer now starts in New York',
-      body: "Warm Rain of Summer has a new beginning, and it is in New York. Before Bolivia, before the bike and the van, he walks home from work in the rain. The city is realistic: wet streets, neon, traffic lights the cars obey, people with umbrellas who stop, talk and smoke. But the graffiti moves, a robot waves between the towers, whales swim over the avenue and a purple monster called Mochi follows him home. Newest this week: three ways home (the avenue, the alley behind the bar, or one stop by train), a taxi that stops because he is soaked, a fire escape he can climb to somebody's chair on the roof, and three places open late: a laundry, a record shop and a secondhand bookshop. There are also six records hidden around, each one meant to become a new song for the walk. All C++ in Unreal Engine 5.8. No sound yet, that comes later. Next: the office where the night starts.",
+      body: WARM_RAIN_NYC_BODY,
       tags: ['#UnrealEngine5', '#Cpp', '#GameDev', '#IndieGame', '#NYC'],
-      media: `${SITE}progress/warmrain-nyc/warm-rain-nyc.gif`,
+      media: `${SITE}progress/warmrain-nyc/nyc-walk.gif`,
       mediaFit: 'full',
       project: 'WarmRain',
       likes: 0,
@@ -516,11 +518,6 @@ const ANNOUNCEMENTS = [
     data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-books.jpg`, tag: 'warmrain', caption: "The bookshop. She closes at two. She has never made it to two." },
   },
   {
-    key: 'warm-rain-nyc-scrap-6',
-    collection: 'scrapbook',
-    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-records.jpg`, tag: 'warmrain', caption: "The record shop. One of these is yours, it has no price on it." },
-  },
-  {
     key: 'warm-rain-nyc-scrap-5',
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-laundry.jpg`, tag: 'warmrain', caption: "Three new doors on the avenue. First, a laundry open all night." },
@@ -531,29 +528,9 @@ const ANNOUNCEMENTS = [
     data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-alley.jpg`, tag: 'warmrain', caption: "The alley behind the bar is the quiet way home. A little whale swims ahead of you." },
   },
   {
-    key: 'warm-rain-nyc-scrap-3',
-    collection: 'scrapbook',
-    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-taxi.jpg`, tag: 'warmrain', caption: "A taxi stops because you're soaked. Get in, or keep walking." },
-  },
-  {
     key: 'warm-rain-nyc-scrap-roof',
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-roof.jpg`, tag: 'warmrain', caption: "Up on the roof: string lights, a water tank and the whole city." },
-  },
-  {
-    key: 'warm-rain-nyc-scrap-2',
-    collection: 'scrapbook',
-    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-fire-escape.jpg`, tag: 'warmrain', caption: "Pull the ladder down and climb the fire escape. There's a chair on the roof." },
-  },
-  {
-    key: 'warm-rain-nyc-scrap-1',
-    collection: 'scrapbook',
-    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-ways.jpg`, tag: 'warmrain', caption: "Three ways home. Each one shows you something different." },
-  },
-  {
-    key: 'warm-rain-nyc-scrap-video',
-    collection: 'scrapbook',
-    data: { kind: 'video', src: `${SITE}progress/warmrain-nyc/warm-rain-nyc.mp4`, tag: 'warmrain', caption: "A minute of Warm Rain of Summer in New York: the shops, the alley, the fire escape and the taxi." },
   },
   // Warm Rain of Summer update, Dec 28 2026: every shop rebuilt, the office, and what got cut.
   {
@@ -612,6 +589,104 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-front.jpg`, tag: 'warmrain', caption: "New storefronts on the avenue. The doors open." },
   },
+  // The Dec 27 post after the cuts: corrected text and pictures.
+  {
+    key: 'warm-rain-nyc-devfeed-edit-1',
+    collection: 'devfeed_posts',
+    update: 'warm-rain-nyc-devfeed',
+    data: { body: WARM_RAIN_NYC_BODY, media: `${SITE}progress/warmrain-nyc/nyc-walk.gif` },
+  },
+  {
+    key: 'warm-rain-nyc-scrap-cuts',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-nyc/nyc-walk.gif`, tag: 'warmrain', caption: "What changed: the taxi, the hidden records and the three ways home are cut. Now it is just him, the avenue and the rain." },
+  },
+  // The office and the first dream, Dec 28 2026.
+  {
+    key: 'warm-rain-office-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'The night starts at the office',
+      body: "Warm Rain of Summer now opens where the night really starts: at his desk. Everybody else went home. He turns off the lamp, looks at the city through the window for a while, takes the lift eleven floors down, walks past the front desk and goes out into the rain. You play through all of it. The towers outside the window are the same city he walks through a minute later. Built in Unreal Engine 5.8 with C++. No sound yet.",
+      tags: ['#UnrealEngine5', '#Cpp', '#GameDev', '#IndieGame', '#NYC'],
+      media: `${SITE}progress/warmrain-office/office.gif`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-office-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-office/lobby.jpg`, tag: 'warmrain', caption: "The front desk. She has seen him leave this late before." },
+  },
+  {
+    key: 'warm-rain-office-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-office/lift.jpg`, tag: 'warmrain', caption: "Eleven floors down." },
+  },
+  {
+    key: 'warm-rain-office-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-office/window.jpg`, tag: 'warmrain', caption: "One last look at the city before going out in it." },
+  },
+  {
+    key: 'warm-rain-office-scrap-video',
+    collection: 'scrapbook',
+    data: { kind: 'video', src: `${SITE}progress/warmrain-office/office-to-rain.mp4`, tag: 'warmrain', caption: "From the desk to the rain: the first minutes of Warm Rain of Summer." },
+  },
+  {
+    key: 'warm-rain-dream-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'He falls asleep, and the rain stops',
+      body: "First night home, he goes to bed and dreams. New York is third person, green and wet. The dream is first person, bright and quiet. He finds a bike on a hill he knows, rides it down through the trees, and a bus stop is standing in the middle of nowhere. The hill disappears behind him. The bus comes, nobody on it talks, and the afternoon passes in one blink. Then a pink house at the end of a road that does not get any closer until he stops looking at it. I will not say what is behind the door. It is all playable, made in Unreal Engine 5.8 with C++ and nature assets from Fab. No sound yet.",
+      tags: ['#UnrealEngine5', '#Cpp', '#GameDev', '#IndieGame', '#Dreamcore'],
+      media: `${SITE}progress/warmrain-dream/first-dream.gif`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-dream-scrap-6',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/clouds.jpg`, tag: 'warmrain', caption: "There is no house in this house." },
+  },
+  {
+    key: 'warm-rain-dream-scrap-5',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/pink-house.jpg`, tag: 'warmrain', caption: "The house that only gets closer when you look away." },
+  },
+  {
+    key: 'warm-rain-dream-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/sunset.jpg`, tag: 'warmrain', caption: "You were looking at the clock. Not at the window." },
+  },
+  {
+    key: 'warm-rain-dream-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/bus.jpg`, tag: 'warmrain', caption: "Everybody on the bus is a shadow. One seat is yours." },
+  },
+  {
+    key: 'warm-rain-dream-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/bus-stop.jpg`, tag: 'warmrain', caption: "A bus stop. Out here?" },
+  },
+  {
+    key: 'warm-rain-dream-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream/bike.jpg`, tag: 'warmrain', caption: "The bike still pulls to the left. Like mine did." },
+  },
+  {
+    key: 'warm-rain-dream-scrap-video',
+    collection: 'scrapbook',
+    data: { kind: 'video', src: `${SITE}progress/warmrain-dream/first-dream.mp4`, tag: 'warmrain', caption: "One minute of the first dream: the hill, the bus and the pink house." },
+  },
 ];
 
 let running = false;
@@ -624,7 +699,8 @@ export async function publishAnnouncements() {
   try {
     for (const a of ANNOUNCEMENTS) {
       if (done.includes(a.key)) continue;
-      await devfeedStore.ensurePost(a.collection, a.key, a.data);
+      if (a.update) await devfeedStore.updatePost(a.collection, a.update, a.data);
+      else await devfeedStore.ensurePost(a.collection, a.key, a.data);
       done.push(a.key);
       try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch { /* no storage */ }
     }

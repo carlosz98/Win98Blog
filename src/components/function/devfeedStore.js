@@ -88,6 +88,11 @@ function createFirestoreStore() {
       await setDoc(ref, { ...data, createdAt: serverTimestamp() });
       return true;
     },
+    // Corrects a post that is already out; likes and comments stay (admin only).
+    async updatePost(collectionName, id, data) {
+      const ref = doc(db, collectionName, id);
+      if ((await getDoc(ref)).exists()) await updateDoc(ref, data);
+    },
     addPost: post => addDoc(postsCol, { ...post, likes: 0, likedBy: [], comments: [], createdAt: serverTimestamp() }),
     deletePost: post => deleteDoc(doc(postsCol, post.id)),
     toggleLike(post, userId) {
@@ -139,6 +144,7 @@ function createLocalStore() {
     async logout() { sessionStorage.removeItem('df_admin'); },
     async seedIfEmpty() {},
     async ensurePost() { return false; },
+    async updatePost() {},
     async addPost(post) {
       write(posts => [{ ...post, id: Date.now(), time: formatTime(), likes: 0, likedBy: [], comments: [] }, ...posts]);
     },

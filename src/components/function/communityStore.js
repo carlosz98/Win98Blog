@@ -117,7 +117,7 @@ function createFirestoreStore() {
     },
     deletePicture: id => deleteDoc(doc(db, 'gallery', id)),
     subscribeScrapbook(onPosts, onError) {
-      const q = query(collection(db, 'scrapbook'), orderBy('createdAt', 'desc'), limit(40));
+      const q = query(collection(db, 'scrapbook'), orderBy('createdAt', 'desc'), limit(100));
       return onSnapshot(q, snap => {
         onPosts(snap.docs.map(d => ({ id: d.id, ...d.data(), date: formatDate(d.data().createdAt) })));
       }, onError);
