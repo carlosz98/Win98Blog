@@ -555,6 +555,63 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'video', src: `${SITE}progress/warmrain-nyc/warm-rain-nyc.mp4`, tag: 'warmrain', caption: "A minute of Warm Rain of Summer in New York: the shops, the alley, the fire escape and the taxi." },
   },
+  // Warm Rain of Summer update, Dec 28 2026: every shop rebuilt, the office, and what got cut.
+  {
+    key: 'warm-rain-shops-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'Every shop on the avenue got rebuilt',
+      body: "New Warm Rain of Summer progress. All seven shops on the New York avenue were rebuilt from real asset packs, with proper storefronts and doors that open: the cafe, the deli, the noodle bar with a full kitchen, El Farol with its wall of bottles, the laundry, the record shop and the bookshop. The hallway outside his apartment got the same treatment, with wood walls, lamps and a steel elevator. The night now starts where it should: at his desk in the office, last one there, before he takes the lift down into the rain. Some things also went away. The taxi ride, the hidden records and the three ways home from the last post are cut, because the walk plays better when it is simple. And the street runs faster now: people far away use lighter models, which matters for the next test, the Steam Deck. All C++ in Unreal Engine 5.8. Still no sound.",
+      tags: ['#UnrealEngine5', '#Cpp', '#GameDev', '#IndieGame', '#NYC'],
+      media: `${SITE}progress/warmrain-shops/shops.gif`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  // Scrapbook shows newest first, so these are created last-to-first.
+  {
+    key: 'warm-rain-shops-scrap-8',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/office.jpg`, tag: 'warmrain', caption: "The night starts here. Last one in the office, again." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-7',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-laundry.jpg`, tag: 'warmrain', caption: "The laundry, open all night. Somebody is always waiting." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-6',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-books.jpg`, tag: 'warmrain', caption: "The bookshop, with a lot more books." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-5',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-records.jpg`, tag: 'warmrain', caption: "The record shop. Crates down the middle, covers on the walls." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-noodles.jpg`, tag: 'warmrain', caption: "The noodle bar. There is one soup. It is the good one." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-bar.jpg`, tag: 'warmrain', caption: "El Farol, now with a real wall of bottles." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-cafe.jpg`, tag: 'warmrain', caption: "Inside the cafe, somewhere past eleven." },
+  },
+  {
+    key: 'warm-rain-shops-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-shops/shop-front.jpg`, tag: 'warmrain', caption: "New storefronts on the avenue. The doors open." },
+  },
 ];
 
 let running = false;
