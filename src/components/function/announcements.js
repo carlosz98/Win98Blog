@@ -687,6 +687,72 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'video', src: `${SITE}progress/warmrain-dream/first-dream.mp4`, tag: 'warmrain', caption: "One minute of the first dream: the hill, the bus and the pink house." },
   },
+  // The second dream and first looks at the desert, Dec 29 2026. These are previews, not game footage.
+  {
+    key: 'warm-rain-desert-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'After New York comes the desert',
+      body: "First looks at the next chapter of Warm Rain of Summer: the Bolivian Altiplano. A small town on market day with a volcano at the end of the street, a plaza with a church, and a van parked by a campfire under a sky full of stars. The dog and the cat come along. These are preview renders with stand-in people and props, so I can decide how it should feel before I build it in Unreal Engine 5.8.",
+      tags: ['#UnrealEngine5', '#GameDev', '#IndieGame', '#Bolivia', '#LevelDesign'],
+      media: `${SITE}progress/warmrain-dream2/camp.jpg`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-desert-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/town.jpg`, tag: 'warmrain', caption: "Market day. The volcano is always at the end of the street. (Preview)" },
+  },
+  {
+    key: 'warm-rain-desert-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/camp.jpg`, tag: 'warmrain', caption: "One fire, one van, one dog, one cat. (Preview)" },
+  },
+  {
+    key: 'warm-rain-dream2-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'The second dream is about snow',
+      body: "Second night, second dream. It starts in a small kitchen with a coffee and a window over a city that only exists in this dream, under a very big moon. Then the front door opens and there is no hallway behind it, just a forest in the snow and an elevator standing in the middle. After that: a road with green lamps, a storm, and somebody who tagged along. The only person he talks to is himself. This is the preview I made to plan it, scene by scene. Building it in Unreal Engine 5.8 is next.",
+      tags: ['#UnrealEngine5', '#GameDev', '#IndieGame', '#Dreamcore', '#Liminal'],
+      media: `${SITE}progress/warmrain-dream2/second-dream.gif`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-dream2-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/storm-door.jpg`, tag: 'warmrain', caption: "A door. Out here. (Preview)" },
+  },
+  {
+    key: 'warm-rain-dream2-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/green-lamps.jpg`, tag: 'warmrain', caption: "I know this place. I have never been here. (Preview)" },
+  },
+  {
+    key: 'warm-rain-dream2-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/elevator.jpg`, tag: 'warmrain', caption: "That is not the hallway. (Preview)" },
+  },
+  {
+    key: 'warm-rain-dream2-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-dream2/moon.jpg`, tag: 'warmrain', caption: "Coffee, snow, and a moon that is too close. (Preview)" },
+  },
+  {
+    key: 'warm-rain-dream2-scrap-video',
+    collection: 'scrapbook',
+    data: { kind: 'video', src: `${SITE}progress/warmrain-dream2/second-dream.mp4`, tag: 'warmrain', caption: "The plan for the second dream in under a minute. The ending is not in it." },
+  },
 ];
 
 let running = false;
