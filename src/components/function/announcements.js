@@ -753,6 +753,42 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'video', src: `${SITE}progress/warmrain-dream2/second-dream.mp4`, tag: 'warmrain', caption: "The plan for the second dream in under a minute. The ending is not in it." },
   },
+  // El Alto, Bolivia, Dec 31 2026. Real shots from the game.
+  {
+    key: 'warm-rain-elalto-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'Welcome to El Alto',
+      body: "Warm Rain of Summer has a new city: El Alto, Bolivia, 4,000 metres up. The streets around the red cable car station are built from real map and height data, so the hills are where they really are, and yes, you ride a bike up them. There is a big street market, minibuses that stop wherever they like, football on the dirt pitches, brass bands, and parties in the street at night. And some old spirits of the place, if you look at the right roof. These are real shots from the game in Unreal Engine 5.8. Next: riding the cable car, rain, and a proper party building. Map data © OpenStreetMap contributors.",
+      tags: ['#UnrealEngine5', '#GameDev', '#IndieGame', '#Bolivia', '#ElAlto'],
+      media: `${SITE}progress/warmrain-elalto/market.jpg`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-elalto-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-elalto/kusillo.jpg`, tag: 'warmrain', caption: "He copies everything you do. Your turn." },
+  },
+  {
+    key: 'warm-rain-elalto-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-elalto/party.jpg`, tag: 'warmrain', caption: "Night in El Alto. Somebody always has a speaker." },
+  },
+  {
+    key: 'warm-rain-elalto-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-elalto/bike.jpg`, tag: 'warmrain', caption: "It goes up. It always goes up." },
+  },
+  {
+    key: 'warm-rain-elalto-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-elalto/ekeko.jpg`, tag: 'warmrain', caption: "Market day. He sells everything, and he carries all of it." },
+  },
 ];
 
 let running = false;
