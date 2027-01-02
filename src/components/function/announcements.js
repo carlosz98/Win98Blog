@@ -789,6 +789,42 @@ const ANNOUNCEMENTS = [
     collection: 'scrapbook',
     data: { kind: 'image', src: `${SITE}progress/warmrain-elalto/ekeko.jpg`, tag: 'warmrain', caption: "Market day. He sells everything, and he carries all of it." },
   },
+  // New York polish, Jan 2 2027. Real shots from the game.
+  {
+    key: 'warm-rain-city-devfeed',
+    collection: 'devfeed_posts',
+    data: {
+      title: 'Back to New York: the polish pass',
+      body: "New year, back to the first night of Warm Rain of Summer. No new places this time, just making the city feel better to walk through. The phone, the map and the notebook are now things he holds in his hands, and his thoughts get written on the walls around him. People open their umbrellas properly instead of having them pop out of nowhere. The camera is softer, he sits down and gets up like a person, and his apartment is bigger with room to actually walk. You can jump in the puddles, and Mochi jumps in after you. The chairs are also solid now, which the chairs and I are both happy about. Next: his hands on the doors, and the first real sounds of the city.",
+      tags: ['#UnrealEngine5', '#GameDev', '#IndieGame', '#NewYork', '#Polish'],
+      media: `${SITE}progress/warmrain-city/rain.jpg`,
+      mediaFit: 'full',
+      project: 'WarmRain',
+      likes: 0,
+      likedBy: [],
+      comments: [],
+    },
+  },
+  {
+    key: 'warm-rain-city-scrap-4',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-city/umbrella.jpg`, tag: 'warmrain', caption: "How to open an umbrella, in four steps. It took longer than you think." },
+  },
+  {
+    key: 'warm-rain-city-scrap-3',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-city/map.jpg`, tag: 'warmrain', caption: "Home. Work. Home." },
+  },
+  {
+    key: 'warm-rain-city-scrap-2',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-city/notebook.jpg`, tag: 'warmrain', caption: "There's something behind me. It's purple." },
+  },
+  {
+    key: 'warm-rain-city-scrap-1',
+    collection: 'scrapbook',
+    data: { kind: 'image', src: `${SITE}progress/warmrain-city/apartment.jpg`, tag: 'warmrain', caption: "He finally has room to walk around in here." },
+  },
 ];
 
 let running = false;
